@@ -43,8 +43,7 @@ The first release does not require:
 
 - A blog or CMS.
 - User accounts or authentication.
-- A database or custom backend.
-- A working server-side contact form.
+- A database or general-purpose backend beyond the contact form delivery route.
 - A client dashboard.
 - A project-management interface.
 - Artificial skill percentages or proficiency meters.
@@ -123,7 +122,7 @@ Priority definitions: **P0** = required for first release; **P1** = desirable fo
 |---|---|---|---|
 | C-01 | P0 | Contact channels | Email/social links are owner-approved and functional. |
 | C-02 | P1 | Resume action | Download action appears only after a current PDF is supplied. |
-| C-03 | P2 | Contact form | Only add after deciding delivery mechanism, spam controls, privacy, and backend ownership. |
+| C-03 | P0 | Contact form | `/[locale]/contact` includes a bilingual form that delivers to the owner email through `POST /api/contact` and Resend, with validation, spam controls (honeypot, fill-time check, best-effort rate limit), a privacy note, and an accessible fallback error with the direct email link. |
 
 ## 8. Content constraints
 

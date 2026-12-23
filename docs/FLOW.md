@@ -11,11 +11,11 @@ flowchart TD
     E --> F{Next action}
     F -->|Inspect code| G[Verified GitHub repository]
     F -->|Try product| H[Verified live demo]
-    F -->|Contact| I[Contact page / email]
+    F -->|Contact| I[Contact page / form or email]
     C -->|Understand profile| J[About / expertise]
     J --> I
     C -->|Make contact| I
-    I --> K[Email or verified social channel]
+    I --> K[Send form message, email, or verified social channel]
 ```
 
 ## 2. Global navigation flow

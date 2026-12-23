@@ -37,10 +37,11 @@
 
 ## ADR-006 — No backend contact form in v1
 
-**Status:** Accepted  
+**Status:** Superseded by ADR-008  
 **Decision:** Use owner-approved email/social links; defer form submission.  
 **Reason:** A form without a real delivery path, spam controls, and privacy handling is misleading.  
-**Trade-offs:** Visitors use external email or social channels.
+**Trade-offs:** Visitors use external email or social channels.  
+**Superseded:** The owner explicitly requested a working contact form; see ADR-008.
 
 ## ADR-007 — Motion is progressive enhancement
 
@@ -48,6 +49,13 @@
 **Decision:** Build readable static layouts first, then add restrained motion.  
 **Reason:** Visual quality should not depend on JavaScript animation and should respect reduced-motion preferences.  
 **Trade-offs:** The site may be less animated than experimental portfolios, intentionally.
+
+## ADR-008 — Contact form delivered through Resend
+
+**Status:** Accepted  
+**Decision:** Add a bilingual contact form on `/[locale]/contact` that posts JSON to the `app/api/contact/route.ts` Route Handler. The handler validates fields, checks a honeypot and minimum fill time, applies best-effort per-IP rate limiting, and sends the message through the Resend HTTP API. The API key stays server-side (`RESEND_API_KEY`); optional `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL` override the destination and sender. By default, mail is delivered to the public email in `content/profile.ts`.  
+**Reason:** The owner approved a contact form that delivers directly to their inbox. Resend avoids an extra SDK dependency and keeps credentials out of the browser.  
+**Trade-offs:** Requires a Resend account/API key and a server runtime (the app can no longer be exported as a purely static site). In-memory rate limiting is per-instance and best-effort; add durable rate limiting or CAPTCHA if abuse becomes a problem. The default `onboarding@resend.dev` sender only delivers to the Resend account owner's inbox until a domain is verified.
 
 ## Decisions still open
 

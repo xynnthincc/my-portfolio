@@ -30,6 +30,9 @@ app/
     contact/
       page.tsx
     not-found.tsx
+  api/
+    contact/
+      route.ts                # POST contact form -> Resend
   globals.css
   sitemap.ts
   robots.ts
@@ -111,6 +114,8 @@ Use explicit status fields (`published`, `draft`, `archived`) and ensure only `p
 | Work index | Server Component | Data-driven curated content |
 | Project detail | Static generation where possible | Stable editorial pages |
 | About/contact | Server Component | Static owner content |
+| Contact form | Small Client Component posting to a Route Handler | Form validation, submission states, accessible feedback |
+| Contact delivery | Route Handler (`app/api/contact`) | Server-only Resend API call, spam checks, rate limiting |
 | Theme toggle | Small Client Component | User interaction and persistence |
 | Locale switcher | Link-based navigation; client only if needed | Route change, accessible native links preferred |
 | Mobile menu | Client Component | Expand/collapse state |
@@ -145,9 +150,9 @@ Avoid a single giant page component. Also avoid fragmenting the UI into componen
 
 ## 8. Data and backend
 
-First release is static/content-driven. No database, authentication, or custom API is required.
+The site is content-driven with no database, authentication, or general-purpose API. The single server endpoint is `POST /api/contact`, which delivers the contact form through the Resend HTTP API.
 
-A contact link may use `mailto:`. External destinations must be verified. A form must not be displayed unless a real delivery endpoint, spam prevention, validation, and privacy implications are addressed.
+A contact form must not be displayed without a real delivery endpoint, validation, spam controls, and a privacy note. The implemented form includes localized client and server validation, a honeypot field, a minimum fill-time check, best-effort per-IP rate limiting, a visible privacy note, and a fallback error state that links to the owner's email. Delivery credentials (`RESEND_API_KEY`, optional `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL`) are server-only environment variables documented in `.env.example`. External destinations must be verified.
 
 ## 9. SEO and metadata
 
@@ -173,12 +178,12 @@ A contact link may use `mailto:`. External destinations must be verified. A form
 
 ## 11. Security and privacy
 
-- Do not collect personal information beyond public contact links in the first release.
+- The contact form collects only the name, email address, optional subject, and message needed to reply; data is sent to the owner's inbox via Resend and is not stored by the site.
 - Do not expose secrets in client bundles.
 - Do not commit `.env.local` or credentials.
 - Validate external URLs in content data before rendering.
 - Use safe link attributes for new-tab links (`rel="noopener noreferrer"`).
-- Do not add analytics/tracking without owner approval and a privacy review.
+- Do not add analytics, tracking, or extra data collection without owner approval and a privacy review.
 
 ## 12. Deployment assumptions
 

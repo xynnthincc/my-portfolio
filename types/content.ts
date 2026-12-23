@@ -1,4 +1,4 @@
-﻿import type { Locale } from "@/lib/i18n/config";
+import type { Locale } from "@/lib/i18n/config";
 
 export type LocalizedText = Record<Locale, string>;
 
@@ -17,6 +17,12 @@ export interface ProjectMedia {
   width: number;
   height: number;
   kind: "cover" | "gallery";
+}
+
+export interface EvidenceMedia {
+  src: string;
+  alt: LocalizedText;
+  caption?: LocalizedText;
 }
 
 export interface ProjectRecord {
@@ -41,10 +47,24 @@ export interface ProjectRecord {
 
 export interface ExperienceItem {
   organization: string;
+  logo?: string;
   role: LocalizedText;
   period: string;
   description: LocalizedText;
   type: "education" | "organization" | "work" | "other";
+  certificate?: EvidenceMedia;
+  gallery?: EvidenceMedia[];
+}
+
+export interface AchievementItem {
+  title: LocalizedText;
+  issuer: string;
+  logo?: string;
+  year: string;
+  level: LocalizedText;
+  note?: LocalizedText;
+  certificate?: EvidenceMedia;
+  gallery?: EvidenceMedia[];
 }
 
 export interface SkillGroup {
@@ -55,7 +75,7 @@ export interface SkillGroup {
 export interface SocialLink {
   label: string;
   href: string;
-  kind: "github" | "linkedin" | "email" | "website" | "other";
+  kind: "github" | "linkedin" | "email" | "website" | "instagram" | "other";
 }
 
 export interface Profile {
@@ -63,10 +83,13 @@ export interface Profile {
   role: LocalizedText;
   location: LocalizedText;
   email?: string;
+  phone?: string;
   github: string;
   linkedin?: string;
+  instagram?: string;
   website?: string;
   resumeUrl?: string;
+  photoUrl?: string;
   availability: LocalizedText;
   socials: SocialLink[];
 }

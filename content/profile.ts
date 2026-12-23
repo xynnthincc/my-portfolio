@@ -7,21 +7,29 @@ export const profile: Profile = {
     id: "Full-Stack Developer",
   },
   location: {
-    en: "Bandung, Indonesia",
-    id: "Bandung, Indonesia",
+    en: "Cimahi, Indonesia",
+    id: "Cimahi, Indonesia",
   },
-  // TODO(owner): confirm public email before publishing a mailto link.
-  email: undefined,
+  email: "zakiimaalik@gmail.com",
+  phone: "+62 851-7683-9434",
   github: "https://github.com/xynnthincc",
-  linkedin: undefined,
+  linkedin: "https://www.linkedin.com/in/zakii-maulana-maalik-b14b19408/",
+  instagram: "https://www.instagram.com/xynnthinc",
   website: "https://xynnthinc.id",
-  resumeUrl: undefined,
+  resumeUrl: "/files/resume-zakii-maalik.pdf",
+  photoUrl: "/images/profile/profile-pict.jpeg?v=3",
   availability: {
-    en: "Open to selected opportunities and collaborations.",
-    id: "Terbuka untuk peluang dan kolaborasi terpilih.",
+    en: "Open to opportunities.",
+    id: "Open to opportunities.",
   },
   socials: [
     { label: "GitHub", href: "https://github.com/xynnthincc", kind: "github" },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/zakii-maulana-maalik-b14b19408/",
+      kind: "linkedin",
+    },
+    { label: "Instagram", href: "https://www.instagram.com/xynnthinc", kind: "instagram" },
     { label: "Website", href: "https://xynnthinc.id", kind: "website" },
   ],
 };

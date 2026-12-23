@@ -30,6 +30,7 @@ These are starting tokens, not immutable brand constraints. Validate contrast in
 | `--color-accent-contrast` | `#FFFFFF` | `#171815` | Text on accent |
 | `--color-focus` | `#235DCE` | `#8DB2FF` | Keyboard focus ring |
 | `--color-success` | `#287A50` | `#75C99A` | Success states only |
+| `--color-danger` | `#B42318` | `#FF8A7A` | Error text, alerts, and invalid fields |
 
 Use the accent sparingly: selected navigation state, key CTA, small editorial markers, or interaction feedback. Do not color every heading or icon.
 
@@ -95,6 +96,15 @@ Project layouts should be varied but based on repeatable patterns: split image/t
 ### Project feature
 
 Each project preview should include a title, one-sentence value statement, category/stack context, and a visible route to its case study. Avoid turning the whole site into identical cards.
+
+### Forms
+
+- Keep labels visible above inputs; do not rely on placeholders as labels.
+- Mark optional fields explicitly instead of only marking required ones.
+- Style invalid fields with both color and text/`aria-invalid`; never rely on red alone.
+- Use the `--color-danger` token for error text and banners, and `--color-success` for confirmation states.
+- Disable the submit control while a request is in flight and announce success/error feedback.
+- Include a short privacy note explaining how submitted details are used.
 
 ### Technical tags
 

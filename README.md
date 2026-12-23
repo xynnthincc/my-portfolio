@@ -65,6 +65,16 @@ npm run build
 
 The exact scripts must be implemented in `package.json`; do not assume they exist before scaffolding.
 
+## Contact form delivery
+
+The contact page posts to `/api/contact`, which delivers messages through the [Resend](https://resend.com) HTTP API to the public email in `content/profile.ts`.
+
+1. Copy `.env.example` to `.env.local`.
+2. Set `RESEND_API_KEY` from a Resend account (sign up with the destination inbox for the simplest setup).
+3. Optionally set `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL`. To send from your own domain, verify it in Resend and update `CONTACT_FROM_EMAIL`.
+
+Without `RESEND_API_KEY`, the form still renders but returns a clear fallback error with a direct `mailto:` link. The default `onboarding@resend.dev` sender can only deliver to the Resend account owner's inbox until a sending domain is verified. The contact route requires a server runtime (for example Vercel); a purely static export will not serve it.
+
 ## Definition of done
 
 The portfolio is ready to publish only when all P0 requirements in the PRD are implemented, every public claim has been verified by the owner, all project links are tested, the bilingual routes work, both themes are complete, and the release checklist in `docs/QA.md` passes.

@@ -1,0 +1,96 @@
+﻿import type { Locale } from "@/lib/i18n/config";
+
+export const common = {
+  en: {
+    brand: "Zakii Maalik",
+    role: "Full-Stack Developer",
+    nav: { home: "Home", work: "Work", about: "About", contact: "Contact" },
+    actions: {
+      viewWork: "View selected work",
+      about: "About me",
+      viewProject: "View case study",
+      repository: "Repository",
+      liveDemo: "Live demo",
+      backToWork: "Back to work",
+      email: "Send email",
+      github: "GitHub profile",
+      resume: "Download resume",
+      skip: "Skip to content",
+      menu: "Menu",
+      close: "Close",
+    },
+    theme: { label: "Theme", light: "Light", dark: "Dark", system: "System" },
+    locale: { label: "Language" },
+    footer: {
+      note: "Designed and built with care.",
+      rights: "All rights reserved.",
+      status: "Open to opportunities.",
+    },
+    meta: {
+      description:
+        "Portfolio of Zakii Maulana Maalik, a full-stack developer building web and mobile products with clear structure and practical solutions.",
+    },
+    labels: {
+      selectedWork: "Selected work",
+      featured: "Featured",
+      allWork: "All work",
+      stack: "Stack",
+      role: "Role",
+      context: "Context",
+      year: "Year",
+      problem: "Problem",
+      solution: "Solution",
+      contribution: "Contribution",
+      outcome: "Outcome & status",
+      evidenceNote: "Screenshots and additional case-study details will be added soon.",
+      draftNotice: "This case study is a draft and not published.",
+    },
+  },
+  id: {
+    brand: "Zakii Maalik",
+    role: "Full-Stack Developer",
+    nav: { home: "Beranda", work: "Karya", about: "Tentang", contact: "Kontak" },
+    actions: {
+      viewWork: "Lihat karya pilihan",
+      about: "Tentang saya",
+      viewProject: "Lihat studi kasus",
+      repository: "Repositori",
+      liveDemo: "Demo langsung",
+      backToWork: "Kembali ke karya",
+      email: "Kirim email",
+      github: "Profil GitHub",
+      resume: "Unduh resume",
+      skip: "Loncat ke konten",
+      menu: "Menu",
+      close: "Tutup",
+    },
+    theme: { label: "Tema", light: "Terang", dark: "Gelap", system: "Sistem" },
+    locale: { label: "Bahasa" },
+    footer: {
+      note: "Dirancang dan dibangun dengan saksama.",
+      rights: "Hak cipta dilindungi.",
+      status: "Open to opportunities.",
+    },
+    meta: {
+      description:
+        "Portofolio Zakii Maulana Maalik, full-stack developer yang membangun produk web dan mobile dengan struktur jelas dan solusi yang praktis.",
+    },
+    labels: {
+      selectedWork: "Karya pilihan",
+      featured: "Unggulan",
+      allWork: "Semua karya",
+      stack: "Teknologi",
+      role: "Peran",
+      context: "Konteks",
+      year: "Tahun",
+      problem: "Masalah",
+      solution: "Solusi",
+      contribution: "Kontribusi",
+      outcome: "Hasil & status",
+      evidenceNote: "Screenshot dan detail studi kasus tambahan akan ditambahkan segera.",
+      draftNotice: "Studi kasus ini masih draf dan belum dipublikasikan.",
+    },
+  },
+} as const satisfies Record<Locale, unknown>;
+
+export type CommonDictionary = (typeof common)[Locale];

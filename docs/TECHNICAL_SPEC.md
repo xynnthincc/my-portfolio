@@ -38,6 +38,14 @@ Do not pin arbitrary versions in this document. During setup, choose mutually co
 - Project media has alt text and dimensions/aspect ratio.
 - Draft fields never leak into production content or metadata.
 
+### Contact form
+- Located on both locale contact pages with visible labels, required-field semantics, and a privacy note.
+- Client and server validation share field limits; field errors are announced and linked with `aria-describedby`.
+- Submission disables the submit control, announces busy state, and shows localized success or error feedback.
+- Spam controls: hidden honeypot, minimum fill time, and best-effort in-memory per-IP rate limiting.
+- Delivery uses `POST /api/contact` with a server-only Resend API key; the API key is never sent to the browser.
+- Missing configuration returns a clear fallback error that offers the direct email link.
+
 ### Navigation
 - Home, Work, About, Contact.
 - Expertise may be a section or secondary anchor.
@@ -65,10 +73,12 @@ A suggested contract is included in `CONTENT_MODEL.md`. Keep shared project fact
 
 ## 6. Environment variables
 
-No environment variables are required for a static-first v1 unless the selected deployment/analytics/contact integration introduces them. If variables become necessary:
-- Document each variable in `.env.example`.
-- Never commit real secrets.
-- Keep public variables explicitly prefixed and safe for browser exposure.
+The contact form requires server-only environment variables (see `.env.example`):
+- `RESEND_API_KEY` — required for form delivery; never expose to the browser.
+- `CONTACT_TO_EMAIL` — optional destination override; defaults to the public email in `content/profile.ts`.
+- `CONTACT_FROM_EMAIL` — optional sender; defaults to `Portfolio Contact <onboarding@resend.dev>`, which can only deliver to the Resend account owner's inbox until a domain is verified.
+
+Document each variable in `.env.example`. Never commit real secrets or `RESEND_API_KEY` to the client bundle. If variables are absent, document the resulting behavior (the form returns a fallback error with the direct email link).
 
 ## 7. Suggested scripts
 

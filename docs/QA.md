@@ -30,6 +30,10 @@ If automated browser testing is configured, run the relevant test suite as well.
 - [ ] Mobile menu opens, closes, and closes after navigation.
 - [ ] All CTA, repository, demo, email, and social links work.
 - [ ] Resume action exists only if a valid resume file is supplied.
+- [ ] Contact form validates required fields and shows accessible inline errors.
+- [ ] Contact form sends a test message via Resend and shows the success state.
+- [ ] Contact form shows the fallback error with a direct email link when delivery is unavailable.
+- [ ] Contact form honeypot/rate-limit behavior is verified without sending spam.
 
 ## 3. Content checks
 
