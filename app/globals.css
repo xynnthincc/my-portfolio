@@ -103,7 +103,11 @@
 ::view-transition-new(root) { z-index: 999; }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
@@ -123,7 +127,12 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
+  max-width: 100%;
   transition: background-color 280ms var(--ease-smooth), color 280ms var(--ease-smooth);
+}
+main {
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 /* Subtle tactile paper grain overlay */
@@ -5478,4 +5487,76 @@ html.has-studio-cursor * {
 }
 .footer-orb-label {
   line-height: 1;
+}
+
+/* =========================================================
+   Mobile Responsiveness & Horizontal Overflow Guards
+   ========================================================= */
+.hero-grid-balanced > *,
+.hero-inner > *,
+.split-section > *,
+.about-grid > *,
+.about-hero-split > *,
+.contact-layout > *,
+.contact-form-layout > *,
+.footer-creative-main > *,
+.stack-console > *,
+.gh-bento > *,
+.gh-ed,
+.gh-ed-body,
+.gh-ed-stage,
+.gh-ed-langs,
+.gh-right-col {
+  min-width: 0;
+}
+
+.exp-stream-wrap,
+.exp-stream {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  .display-title {
+    font-size: clamp(2.25rem, 9.8vw, 3.25rem);
+  }
+  .page-title {
+    font-size: clamp(2.15rem, 9.2vw, 3rem);
+  }
+  .section-title {
+    font-size: clamp(1.6rem, 7.2vw, 2.25rem);
+  }
+  .hero-media-col,
+  .about-portrait-col {
+    max-width: 100%;
+  }
+  .portrait-showcase {
+    padding-right: 8px;
+    padding-bottom: 8px;
+  }
+  .portrait-backplate {
+    top: 8px;
+    left: 8px;
+  }
+  .portrait-accent-corner.tr {
+    top: -4px;
+    right: 4px;
+  }
+  .portrait-accent-corner.bl {
+    bottom: 4px;
+    left: -4px;
+  }
+  .footer-wordmark-main {
+    font-size: clamp(4.75rem, 22vw, 7rem);
+  }
+  .footer-wordmark-echo {
+    font-size: clamp(5.2rem, 24vw, 7.75rem);
+  }
+  .exp-stream-item {
+    padding-left: 2.5rem;
+  }
+  .exp-wave-spine {
+    left: -18px;
+    width: 66px;
+  }
 }
