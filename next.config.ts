@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
     // Allow cache-busting query strings (e.g. ?v=3) on local images.
     localPatterns: [{ pathname: "/images/**" }],
   },
+  experimental: {
+    turbopackPluginRuntimeStrategy: "workerThreads",
+  },
   turbopack: {
     root: path.resolve(__dirname),
   },
