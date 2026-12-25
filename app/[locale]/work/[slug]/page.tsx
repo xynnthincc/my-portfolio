@@ -15,6 +15,7 @@ import { IconSwap } from "@/components/ui/icon-swap";
 import { TechIcon } from "@/components/ui/tech-icon";
 import { DetailToc } from "@/components/work/detail-toc";
 import { ProjectCoverArt } from "@/components/work/project-cover-art";
+import { GsapParallax } from "@/components/motion/gsap-parallax";
 
 export function generateStaticParams() {
   const projects = getPublishedProjects();
@@ -82,9 +83,9 @@ export default async function ProjectPage({
   return (
     <article>
       <section className="detail-hero">
-        <span className="detail-watermark" aria-hidden="true">
+        <GsapParallax y={64} className="detail-watermark">
           {projectNum}
-        </span>
+        </GsapParallax>
         <div className="container-shell">
           <StudioReveal immediate delay={0.04} y={10}>
             <Link className="back-link" href={`/${l}/work`}>

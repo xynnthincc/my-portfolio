@@ -32,6 +32,7 @@ import { SchoolEmblem } from "@/components/ui/school-emblem";
 import { TechIcon } from "@/components/ui/tech-icon";
 import { CopyButton } from "@/components/ui/copy-button";
 import { IconSwap } from "@/components/ui/icon-swap";
+import { GsapParallax } from "@/components/motion/gsap-parallax";
 
 function ValueIcon({ index }: { index: number }) {
   if (index === 0) return <Compass size={18} strokeWidth={1.6} aria-hidden="true" />;
@@ -99,7 +100,7 @@ export default async function AboutPage({
       {/* Editorial Hero with subtle DotGrid */}
       <section className="page-hero" style={{ overflow: "clip" }}>
         <DotGridCanvas />
-        <div className="hero-accent-orb" aria-hidden="true" />
+        <GsapParallax y={48} className="hero-accent-orb" />
         <div className="container-shell" style={{ position: "relative", zIndex: 1 }}>
           <StudioReveal immediate delay={0.05} y={12}>
             <p className="eyebrow">

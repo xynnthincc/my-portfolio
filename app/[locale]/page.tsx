@@ -23,6 +23,7 @@ import {
   StudioReveal,
 } from "@/components/motion/studio-motion";
 import { IconSwap } from "@/components/ui/icon-swap";
+import { GsapParallax } from "@/components/motion/gsap-parallax";
 import { CopyButton } from "@/components/ui/copy-button";
 import { TechIcon } from "@/components/ui/tech-icon";
 import { SchoolEmblem } from "@/components/ui/school-emblem";
@@ -82,7 +83,7 @@ export default async function HomePage({
     <>
       <section className="hero" aria-label="Introduction">
         <DotGridCanvas />
-        <div className="hero-accent-orb" aria-hidden="true" />
+        <GsapParallax y={56} className="hero-accent-orb" />
         <div className="container-shell" style={{ position: "relative", zIndex: 1 }}>
           <div className="hero-grid-balanced">
             <div className="hero-copy-col">
